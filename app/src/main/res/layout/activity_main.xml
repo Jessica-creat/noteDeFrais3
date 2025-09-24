@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <!-- En-tête -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:paddingBottom="16dp">
+
+            <TextView
+                android:id="@+id/tvTitre"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Note de Frais"
+                android:textSize="24sp"
+                android:textStyle="bold"/>
+
+            <ImageView
+                android:id="@+id/ivIcone"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:src="@android:drawable/ic_menu_manage"/>
+        </LinearLayout>
+
+        <!-- Informations employé -->
+        <EditText
+            android:id="@+id/etNom"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Nom de l'employé"/>
+
+        <EditText
+            android:id="@+id/etNumero"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Numéro employé"
+            android:inputType="number"/>
+
+        <RadioGroup
+            android:id="@+id/rgDepartement"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <RadioButton
+                android:id="@+id/rbCommercial"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Commercial"/>
+            <RadioButton
+                android:id="@+id/rbMarketing"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Marketing" />
+            <RadioButton
+                android:id="@+id/rbIT"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="IT" />
+
+            <RadioButton
+                android:id="@+id/rbRH"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="RH" />
+        </RadioGroup>
+
+        <Spinner
+            android:id="@+id/spinnerTypeFrais"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"/>
+
+        <!-- Détails du frais -->
+        <CheckBox
+            android:id="@+id/cbFraisRecurrent"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Frais récurrent"/>
+
+        <Switch
+            android:id="@+id/switchTVA"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Avec TVA récupérable"/>
+
+        <TextView
+            android:id="@+id/tvMontant"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Montant : 10€"/>
+
+        <SeekBar
+            android:id="@+id/seekBarMontant"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:max="490"/>
+
+        <!-- Options avancées -->
+        <RadioGroup
+            android:id="@+id/rgUrgence"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <RadioButton
+                android:id="@+id/rbNormal"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Normal" />
+            <RadioButton android:text="Urgent" android:id="@+id/rbUrgent"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"/>
+            <RadioButton android:text="Très urgent" android:id="@+id/rbTresUrgent"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"/>
+        </RadioGroup>
+
+        <CheckBox
+            android:id="@+id/cbJustificatif"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Justificatif fourni"/>
+
+        <CheckBox
+            android:id="@+id/cbValidation"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Validation manager requise"/>
+
+        <!-- Prévisualisation -->
+        <TextView
+            android:id="@+id/tvTicket"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@android:color/darker_gray"
+            android:text="Ticket prévisualisation"
+            android:padding="16dp"
+            android:textSize="16sp"/>
+
+        <ProgressBar
+            android:id="@+id/progressBudget"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:max="100"/>
+
+        <!-- Actions -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center"
+            android:layout_marginTop="16dp">
+
+            <Button
+                android:id="@+id/btnCalculer"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Calculer total" />
+            <Button android:id="@+id/btnSoumettre" android:text="Soumettre"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"/>
+            <Button android:id="@+id/btnReset" android:text="Reset"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"/>
+
+            <Button
+                android:id="@+id/btnHistorique"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Voir l’historique des notes de frais" />
+        </LinearLayout>
+
+    </LinearLayout>
+</ScrollView>
